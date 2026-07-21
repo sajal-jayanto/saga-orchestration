@@ -1,0 +1,90 @@
+syntax = "proto3";
+
+package orchestrator;
+
+service PaymentService {
+  rpc InitiatePayment(InitiatePaymentReq) returns (InitiatePaymentRes);
+  rpc CancelPayment (CancelPaymentReq) returns (CancelPaymentRes);
+}
+
+message InitiatePaymentReq {
+  string orderId = 1;
+  string userId = 2;
+  int32 amount = 3;
+  string productId = 4;
+  optional string paymentTransactionId = 5;
+}
+
+message InitiatePaymentRes {
+  string message = 1;
+  string paymentTransactionId = 2;
+}
+
+message CancelPaymentReq{
+  string orderId = 1;
+  string userId = 2;
+  int32 amount = 3;
+  string productId = 4;
+}
+
+message CancelPaymentRes {
+  string message = 1;
+}
+
+service InventoryService {
+  rpc ReserveInventory(ReserveInventoryReq) returns (ReserveInventoryRes);
+  rpc ReleaseInventory (ReleaseInventoryReq) returns (ReleaseInventoryRes);
+}
+
+message ReserveInventoryReq {
+  string orderId = 1;
+  string userId = 2;
+  int32 amount = 3;
+  string productId = 4;
+  optional string paymentTransactionId = 5;
+}
+
+message ReserveInventoryRes {
+  string message = 1;
+}
+
+message ReleaseInventoryReq {
+  string orderId = 1;
+  string userId = 2;
+  int32 amount = 3;
+  string productId = 4;
+  optional string paymentTransactionId = 5;
+}
+
+message ReleaseInventoryRes {
+  string message = 1;
+}
+
+service OrderService {
+  rpc CreateOrder(CreateOrderReq) returns (CreateOrderRes);
+  rpc CancelOrder (CancelOrderReq) returns (CancelOrderRes);
+}
+
+message CreateOrderReq {
+  string orderId = 1;
+  string userId = 2;
+  int32 amount = 3;
+  string productId = 4;
+  optional string paymentTransactionId = 5;
+}
+
+message CreateOrderRes {
+  string message = 1;
+}
+
+message CancelOrderReq {
+  string orderId = 1;
+  string userId = 2;
+  int32 amount = 3;
+  string productId = 4;
+  optional string paymentTransactionId = 5;
+}
+
+message CancelOrderRes {
+  string message = 1;
+}

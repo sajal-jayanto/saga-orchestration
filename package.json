@@ -1,0 +1,35 @@
+{
+  "name": "-saga-orchestration",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "start": "tsx server.ts",
+    "start:payment" : "npx tsx payment-service/service.ts",
+    "start:inventory" : "npx tsx inventory-service/service.ts",
+    "start:order" : "npx tsx order-service/service.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@bufbuild/protobuf": "^2.12.1",
+    "@connectrpc/connect": "^2.1.2",
+    "@connectrpc/connect-node": "^2.1.2",
+    "uuid": "^14.0.1"
+  },
+  "devDependencies": {
+    "@bufbuild/buf": "^1.72.0",
+    "@bufbuild/protoc-gen-es": "^2.12.1",
+    "@types/node": "^26.1.1",
+    "tsx": "^4.23.1",
+    "typescript": "^7.0.2"
+  },
+  "private": true,
+  "workspaces": [
+    "inventory-service",
+    "payment-service",
+    "order-service"
+  ]
+}
