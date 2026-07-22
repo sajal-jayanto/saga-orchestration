@@ -3,8 +3,8 @@ syntax = "proto3";
 package orchestrator;
 
 service PaymentService {
-  rpc InitiatePayment(InitiatePaymentReq) returns (InitiatePaymentRes);
-  rpc CancelPayment (CancelPaymentReq) returns (CancelPaymentRes);
+  rpc InitiatePayment (InitiatePaymentReq) returns (InitiatePaymentRes);
+  rpc CancelPayment   (CancelPaymentReq)   returns (CancelPaymentRes);
 }
 
 message InitiatePaymentReq {
@@ -17,10 +17,9 @@ message InitiatePaymentReq {
 
 message InitiatePaymentRes {
   string message = 1;
-  string paymentTransactionId = 2;
 }
 
-message CancelPaymentReq{
+message CancelPaymentReq {
   string orderId = 1;
   string userId = 2;
   int32 amount = 3;
@@ -32,7 +31,7 @@ message CancelPaymentRes {
 }
 
 service InventoryService {
-  rpc ReserveInventory(ReserveInventoryReq) returns (ReserveInventoryRes);
+  rpc ReserveInventory (ReserveInventoryReq) returns (ReserveInventoryRes);
   rpc ReleaseInventory (ReleaseInventoryReq) returns (ReleaseInventoryRes);
 }
 
@@ -61,7 +60,7 @@ message ReleaseInventoryRes {
 }
 
 service OrderService {
-  rpc CreateOrder(CreateOrderReq) returns (CreateOrderRes);
+  rpc CreateOrder (CreateOrderReq) returns (CreateOrderRes);
   rpc CancelOrder (CancelOrderReq) returns (CancelOrderRes);
 }
 

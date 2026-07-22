@@ -5,16 +5,14 @@ import { createClient } from "@connectrpc/connect";
 import { createGrpcTransport } from "@connectrpc/connect-node";
 import { PaymentService, InventoryService, OrderService } from './proto/gen/orchestrator_pb';
 
-const paymentTransport = createGrpcTransport({
-  baseUrl: "http://localhost:50051"
+const paymentTransport = createGrpcTransport({   
+  baseUrl:  "http://localhost:50051" 
 });
-
-const inventoryTransport = createGrpcTransport({
-  baseUrl: "http://localhost:50052"
+const orderTransport = createGrpcTransport({ 
+  baseUrl:  "http://localhost:50053" 
 });
-
-const orderTransport = createGrpcTransport({
-  baseUrl: "http://localhost:50053"
+const inventoryTransport = createGrpcTransport({ 
+  baseUrl:  "http://localhost:50052" 
 });
 
 const paymentServiceClient = createClient(PaymentService, paymentTransport);
@@ -42,8 +40,8 @@ async function main() {
     rollback: async (payload: OrderPayload) => {
       const res = await orderServiceClient.cancelOrder(payload);
       console.log(res.message);
-    }
-  }
+    },
+  };
 
   const inventoryTransaction = {
     id: generateUuid(),
@@ -55,8 +53,8 @@ async function main() {
     rollback: async (payload: OrderPayload) => {
       const res = await inventoryServiceClient.releaseInventory(payload);
       console.log(res.message);
-    }
-  }
+    },
+  };
 
   const paymentTransaction = {
     id: generateUuid(),
@@ -69,7 +67,7 @@ async function main() {
       const res = await paymentServiceClient.cancelPayment(payload);
       console.log(res.message);
     },
-  }
+  };
 
   orchestrator
     .addTransaction(orderTransaction)

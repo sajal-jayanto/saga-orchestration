@@ -5,7 +5,7 @@ import { connectNodeAdapter } from "@connectrpc/connect-node";
 import { CancelPaymentReq, InitiatePaymentReq, PaymentService } from "../proto/gen/orchestrator_pb";
 
 const initiatePayment = async (_req: InitiatePaymentReq) => {
-  return { message: "Payment has been collected from user.", paymentTransactionId: generateUuid() };
+  return { message: "Payment has been collected from user." };
 }
 
 const cancelPayment = async (_req: CancelPaymentReq) => {
